@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tenant Unit Survey</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #2c3e50;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        .form-content {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .required::after {
+            content: " *";
+            color: #e74c3c;
+        }
+
+        input[type="text"],
+        input[type="email"] {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .radio-option {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .radio-option input[type="radio"] {
+            display: none;
+        }
+
+        .radio-option label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .radio-option input[type="radio"]:checked + label {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+        }
+
+        .radio-option label:hover {
+            border-color: #667eea;
+        }
+
+        .upload-section {
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .upload-section h2 {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .upload-section p {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .upload-box {
+            border: 2px dashed #ccc;
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #fafafa;
+            margin-bottom: 16px;
+        }
+
+        .upload-box:hover {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .upload-box.has-file {
+            border-color: #27ae60;
+            background: rgba(39, 174, 96, 0.1);
+        }
+
+        .upload-box input[type="file"] {
+            display: none;
+        }
+
+        .upload-icon {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+        }
+
+        .upload-text {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .upload-text strong {
+            color: #667eea;
+        }
+
+        .file-name {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #27ae60;
+            font-weight: 500;
+            word-break: break-all;
+        }
+
+        .preview-image {
+            max-width: 100%;
+            max-height: 200px;
+            margin-top: 12px;
+            border-radius: 8px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 24px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .note {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            color: #856404;
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .success-message h2 {
+            color: #27ae60;
+            margin-bottom: 12px;
+        }
+
+        .success-message p {
+            color: #666;
+        }
+
+        .form-content.hidden {
+            display: none;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .header {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            .form-content {
+                padding: 20px;
+            }
+
+            .radio-group {
+                flex-direction: column;
+            }
+
+            .radio-option {
+                min-width: 100%;
+            }
+
+            .upload-box {
+                padding: 20px 16px;
+            }
+
+            .upload-icon {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏠 Tenant Unit Survey</h1>
+            <p>Please complete this short survey about your unit</p>
+        </div>
+
+        <div class="form-content" id="formContent">
+            <!-- IMPORTANT: Replace YOUR_FORMSPREE_ID with your actual Formspree form ID -->
+            <form id="tenantForm" action="https://formspree.io/f/xpqlkbqq" method="POST" enctype="multipart/form-data">
+
+                <div class="note">
+                    📋 This survey helps us maintain accurate records of unit amenities. Please provide accurate information and photos.
+                </div>
+
+                <!-- Tenant Information -->
+                <div class="form-group">
+                    <label for="tenantName" class="required">Your Full Name</label>
+                    <input type="text" id="tenantName" name="tenantName" required placeholder="Enter your full name">
+                </div>
+
+                <div class="form-group">
+                    <label for="unitNumber" class="required">Unit Number</label>
+                    <input type="text" id="unitNumber" name="unitNumber" required placeholder="e.g., 1202, 3A, etc.">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address (optional)</label>
+                    <input type="email" id="email" name="email" placeholder="your@email.com">
+                </div>
+
+                <!-- PTAC Question -->
+                <div class="form-group">
+                    <label class="required">Does your unit have a NEW PTAC (heating/cooling unit)?</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="ptacYes" name="hasPTAC" value="Yes" required>
+                            <label for="ptacYes">✅ Yes</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="ptacNo" name="hasPTAC" value="No">
+                            <label for="ptacNo">❌ No</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="ptacUnsure" name="hasPTAC" value="Unsure">
+                            <label for="ptacUnsure">❓ Not Sure</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pergo Floors Question -->
+                <div class="form-group">
+                    <label class="required">Does your unit have Pergo Floors (laminate flooring)?</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="pergoYes" name="hasPergoFloors" value="Yes" required>
+                            <label for="pergoYes">✅ Yes</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="pergoNo" name="hasPergoFloors" value="No">
+                            <label for="pergoNo">❌ No</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="pergoUnsure" name="hasPergoFloors" value="Unsure">
+                            <label for="pergoUnsure">❓ Not Sure</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Photo Upload Section -->
+                <div class="upload-section">
+                    <h2>📸 Photo Uploads</h2>
+                    <p>Please upload clear photos of your thermostat and floors. Photos will be automatically named based on your unit number.</p>
+
+                    <!-- Thermostat Photo -->
+                    <div class="form-group">
+                        <label class="required">Photo of Thermostat/PTAC Unit</label>
+                        <div class="upload-box" id="thermostatUpload" onclick="document.getElementById('thermostatPhoto').click()">
+                            <div class="upload-icon">🌡️</div>
+                            <div class="upload-text">
+                                <strong>Click to upload</strong> or drag and drop<br>
+                                <small>JPG, PNG, HEIC (max 10MB)</small>
+                            </div>
+                            <input type="file" id="thermostatPhoto" name="thermostatPhoto" accept="image/*" capture="environment" required>
+                            <div class="file-name" id="thermostatFileName"></div>
+                            <img class="preview-image" id="thermostatPreview" style="display:none;">
+                        </div>
+                    </div>
+
+                    <!-- Floors Photo -->
+                    <div class="form-group">
+                        <label class="required">Photo of Floors</label>
+                        <div class="upload-box" id="floorsUpload" onclick="document.getElementById('floorsPhoto').click()">
+                            <div class="upload-icon">🏠</div>
+                            <div class="upload-text">
+                                <strong>Click to upload</strong> or drag and drop<br>
+                                <small>JPG, PNG, HEIC (max 10MB)</small>
+                            </div>
+                            <input type="file" id="floorsPhoto" name="floorsPhoto" accept="image/*" capture="environment" required>
+                            <div class="file-name" id="floorsFileName"></div>
+                            <img class="preview-image" id="floorsPreview" style="display:none;">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hidden fields for renamed file names -->
+                <input type="hidden" id="thermostatPhotoName" name="thermostatPhotoName">
+                <input type="hidden" id="floorsPhotoName" name="floorsPhotoName">
+
+                <button type="submit" class="submit-btn" id="submitBtn">Submit Survey</button>
+            </form>
+        </div>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Submitting your survey...</p>
+        </div>
+
+        <div class="success-message" id="successMessage">
+            <div class="success-icon">✅</div>
+            <h2>Thank You!</h2>
+            <p>Your survey has been submitted successfully.<br>We appreciate your time.</p>
+        </div>
+    </div>
+
+    <script>
+        // File upload handling
+        function setupFileUpload(inputId, uploadBoxId, fileNameId, previewId, filePrefix) {
+            const input = document.getElementById(inputId);
+            const uploadBox = document.getElementById(uploadBoxId);
+            const fileNameDiv = document.getElementById(fileNameId);
+            const preview = document.getElementById(previewId);
+
+            input.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    uploadBox.classList.add('has-file');
+
+                    // Get unit number for file naming
+                    const unitNumber = document.getElementById('unitNumber').value || 'unknown';
+                    const cleanUnit = unitNumber.replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+                    const extension = file.name.split('.').pop().toLowerCase();
+                    const newFileName = `${filePrefix}apt${cleanUnit}.${extension}`;
+
+                    fileNameDiv.textContent = `File will be named: ${newFileName}`;
+
+                    // Store the intended filename
+                    if (filePrefix === 'ptacthermostat') {
+                        document.getElementById('thermostatPhotoName').value = newFileName;
+                    } else {
+                        document.getElementById('floorsPhotoName').value = newFileName;
+                    }
+
+                    // Show preview
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        preview.src = e.target.result;
+                        preview.style.display = 'block';
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            // Drag and drop
+            uploadBox.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                uploadBox.style.borderColor = '#667eea';
+            });
+
+            uploadBox.addEventListener('dragleave', function(e) {
+                e.preventDefault();
+                if (!uploadBox.classList.contains('has-file')) {
+                    uploadBox.style.borderColor = '#ccc';
+                }
+            });
+
+            uploadBox.addEventListener('drop', function(e) {
+                e.preventDefault();
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    input.files = files;
+                    input.dispatchEvent(new Event('change'));
+                }
+            });
+        }
+
+        // Update file names when unit number changes
+        document.getElementById('unitNumber').addEventListener('input', function() {
+            // Re-trigger file name updates if files are already selected
+            const thermostatInput = document.getElementById('thermostatPhoto');
+            const floorsInput = document.getElementById('floorsPhoto');
+
+            if (thermostatInput.files.length > 0) {
+                thermostatInput.dispatchEvent(new Event('change'));
+            }
+            if (floorsInput.files.length > 0) {
+                floorsInput.dispatchEvent(new Event('change'));
+            }
+        });
+
+        // Setup file uploads
+        setupFileUpload('thermostatPhoto', 'thermostatUpload', 'thermostatFileName', 'thermostatPreview', 'ptacthermostat');
+        setupFileUpload('floorsPhoto', 'floorsUpload', 'floorsFileName', 'floorsPreview', 'floors');
+
+        // Form submission
+        document.getElementById('tenantForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const form = e.target;
+            const formContent = document.getElementById('formContent');
+            const loading = document.getElementById('loading');
+            const successMessage = document.getElementById('successMessage');
+            const submitBtn = document.getElementById('submitBtn');
+
+            // Validate unit number is filled before checking files
+            const unitNumber = document.getElementById('unitNumber').value;
+            if (!unitNumber) {
+                alert('Please enter your unit number first.');
+                return;
+            }
+
+            // Disable button and show loading
+            submitBtn.disabled = true;
+            formContent.classList.add('hidden');
+            loading.classList.add('show');
+
+            // Create FormData
+            const formData = new FormData(form);
+
+            // Rename the files in FormData
+            const thermostatFile = document.getElementById('thermostatPhoto').files[0];
+            const floorsFile = document.getElementById('floorsPhoto').files[0];
+            const cleanUnit = unitNumber.replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+
+            if (thermostatFile) {
+                const ext = thermostatFile.name.split('.').pop().toLowerCase();
+                const newThermostatFile = new File([thermostatFile], `ptacthermostat_apt${cleanUnit}.${ext}`, { type: thermostatFile.type });
+                formData.set('thermostatPhoto', newThermostatFile);
+            }
+
+            if (floorsFile) {
+                const ext = floorsFile.name.split('.').pop().toLowerCase();
+                const newFloorsFile = new File([floorsFile], `floors_apt${cleanUnit}.${ext}`, { type: floorsFile.type });
+                formData.set('floorsPhoto', newFloorsFile);
+            }
+
+            try {
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                loading.classList.remove('show');
+
+                if (response.ok) {
+                    successMessage.classList.add('show');
+                } else {
+                    throw new Error('Submission failed');
+                }
+            } catch (error) {
+                loading.classList.remove('show');
+                formContent.classList.remove('hidden');
+                submitBtn.disabled = false;
+                alert('There was an error submitting the form. Please try again.');
+                console.error('Error:', error);
+            }
+        });
+    </script>
+</body>
+</html>
